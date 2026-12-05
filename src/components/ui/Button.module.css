@@ -1,0 +1,124 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.icon {
+  display: inline-flex;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .btn:hover .icon {
+    transform: translateX(3px);
+  }
+}
+
+.sm {
+  min-height: 42px;
+  padding: 0 1.15rem;
+  font-size: 0.875rem;
+}
+
+.lg {
+  min-height: 54px;
+  padding: 0 1.9rem;
+  font-size: 1rem;
+}
+
+.block {
+  width: 100%;
+}
+
+/* Negro carbón — el principal, para no abusar del rosa */
+.primary {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    background: #3e2023;
+    box-shadow: 0 10px 24px -12px rgba(42, 21, 23, 0.55);
+  }
+}
+
+.secondary {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--c-ink);
+  border-color: rgba(42, 21, 23, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (hover: hover) {
+  .secondary:hover {
+    border-color: var(--c-ink);
+    background: var(--c-white);
+  }
+}
+
+.ghost {
+  color: var(--c-ink);
+  padding-inline: 0.25rem;
+  min-height: 44px;
+}
+
+@media (hover: hover) {
+  .ghost:hover {
+    color: var(--c-cherry-deep);
+  }
+}
+
+/* Acento rosa — sólo en momentos puntuales */
+.sakura {
+  background: var(--c-cherry);
+  color: var(--c-white);
+}
+
+@media (hover: hover) {
+  .sakura:hover {
+    background: var(--c-cherry-deep);
+    box-shadow: 0 12px 28px -14px rgba(232, 70, 124, 0.8);
+  }
+}
+
+/* Para fondos oscuros */
+.light {
+  color: var(--c-white);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+@media (hover: hover) {
+  .light:hover {
+    border-color: var(--c-white);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}

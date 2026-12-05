@@ -1,0 +1,258 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  transition:
+    background-color 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out),
+    backdrop-filter 0.4s var(--ease-out);
+}
+
+.scrolled {
+  background: rgba(255, 250, 252, 0.82);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  box-shadow: 0 1px 0 var(--c-line);
+}
+
+.nav {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  min-height: 44px;
+}
+
+.mark {
+  width: 36px;
+  height: auto;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.wordmark {
+  width: 92px;
+  height: auto;
+}
+
+@media (hover: hover) {
+  .brand:hover .mark {
+    transform: rotate(-6deg) scale(1.04);
+  }
+}
+
+/* --- Enlaces escritorio --- */
+.links {
+  display: none;
+}
+
+.cta {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .mark {
+    width: 42px;
+  }
+
+  .wordmark {
+    width: 108px;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--c-ink-soft);
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  .link::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 8px;
+    height: 1px;
+    background: var(--c-cherry);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  .link:hover,
+  .active {
+    color: var(--c-ink);
+  }
+
+  .link:hover::after,
+  .active::after {
+    transform: scaleX(1);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    margin-left: 0.75rem;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    background: var(--c-ink);
+    color: var(--c-white);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+
+  .cta svg {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .cta:hover {
+    background: #3e2023;
+  }
+
+  .cta:hover svg {
+    transform: translate(2px, -2px);
+    color: var(--c-sakura-300);
+  }
+}
+
+/* --- Hamburguesa --- */
+.burger {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.burger span {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--c-ink);
+  transition:
+    transform 0.4s var(--ease-out),
+    top 0.4s var(--ease-out);
+}
+
+.burger span:first-child {
+  top: 19px;
+}
+
+.burger span:last-child {
+  top: 27px;
+}
+
+.burgerOpen span:first-child {
+  top: 23px;
+  transform: rotate(45deg);
+}
+
+.burgerOpen span:last-child {
+  top: 23px;
+  transform: rotate(-45deg);
+}
+
+@media (min-width: 900px) {
+  .burger {
+    display: none;
+  }
+}
+
+/* --- Menú móvil --- */
+.sheet {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+  background: var(--c-paper);
+  border-top: 1px solid var(--c-line);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheetLinks {
+  display: grid;
+}
+
+.sheetLink {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--c-line);
+  font-family: var(--f-display);
+  font-size: 1.625rem;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.sheetIndex {
+  font-family: var(--f-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--c-muted);
+}
+
+.sheetActive {
+  color: var(--c-cherry-deep);
+}
+
+.sheetFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 2rem;
+}
+
+.sheetSocial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--c-line);
+  background: var(--c-white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .sheet {
+    display: none;
+  }
+}

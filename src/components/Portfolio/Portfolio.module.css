@@ -1,0 +1,247 @@
+.header {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* ---------- Filtros ---------- */
+.filtersWrap {
+  position: relative;
+  margin-inline: calc(var(--gutter) * -1);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* desvanecido en los bordes para indicar desplazamiento horizontal */
+.filtersWrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  background: linear-gradient(90deg, rgba(255, 250, 252, 0), var(--c-paper));
+  pointer-events: none;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 4px var(--gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--c-line);
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--c-ink-soft);
+  scroll-snap-align: center;
+  transition:
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .filter:hover {
+    color: var(--c-ink);
+    border-color: rgba(42, 21, 23, 0.3);
+  }
+}
+
+.filterActive,
+.filterActive:hover {
+  color: var(--c-white);
+  border-color: var(--c-ink);
+}
+
+.filterBg {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--c-ink);
+}
+
+.filterLabel,
+.filterCount {
+  position: relative;
+}
+
+.filterCount {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.filterActive .filterCount {
+  color: var(--c-sakura-300);
+  opacity: 1;
+}
+
+@media (min-width: 900px) {
+  .filtersWrap {
+    margin-inline: 0;
+  }
+
+  .filtersWrap::after {
+    display: none;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+/* ---------- Grid ---------- */
+/* Pantallas muy pequeñas: 1 columna */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 1rem;
+  grid-auto-flow: row dense;
+}
+
+.item {
+  min-width: 0;
+}
+
+/* Teléfonos: 2 columnas */
+@media (min-width: 360px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.75rem;
+  }
+
+  .wide {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 600px) {
+  .grid {
+    gap: 2rem 1.25rem;
+  }
+}
+
+/* Escritorio: 3 columnas */
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 1.75rem;
+  }
+}
+
+/* ---------- Tarjeta CTA ---------- */
+.cta {
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border-radius: var(--radius);
+  border: 1px dashed rgba(232, 70, 124, 0.35);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(247, 230, 240, 0.85));
+  transition:
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+.ctaItem {
+  /* que ocupe la altura de la foto, no la del texto */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Móvil / tablet: banda horizontal a todo el ancho */
+.ctaItem {
+  grid-column: 1 / -1;
+}
+
+.ctaItem .cta {
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+/* Escritorio: tarjeta con la misma proporción que las fotos */
+@media (min-width: 900px) {
+  .ctaItem {
+    grid-column: auto;
+  }
+
+  .ctaItem .cta {
+    aspect-ratio: 4 / 5;
+    height: auto;
+  }
+}
+
+.ctaFlower {
+  margin-bottom: auto;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.ctaKicker {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-cherry-deep);
+}
+
+.ctaTitle {
+  font-family: var(--f-display);
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.ctaLink svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    border-color: var(--c-cherry);
+  }
+
+  .cta:hover .ctaFlower {
+    transform: rotate(72deg);
+  }
+
+  .cta:hover .ctaLink svg {
+    transform: translateX(4px);
+  }
+}
+
+.empty {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--c-muted);
+}
