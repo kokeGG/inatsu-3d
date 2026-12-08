@@ -1,4 +1,37 @@
 {
+  "armas-he-man.png": {
+    "slug": "armas-he-man",
+    "width": 1199,
+    "height": 1312,
+    "color": "#e8c8a8",
+    "sizes": [
+      480,
+      800,
+      1199
+    ]
+  },
+  "cortadores-galletas.png": {
+    "slug": "cortadores-galletas",
+    "width": 1312,
+    "height": 1199,
+    "color": "#e8c8a8",
+    "sizes": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "estatua-griega.png": {
+    "slug": "estatua-griega",
+    "width": 960,
+    "height": 1280,
+    "color": "#b8a8b8",
+    "sizes": [
+      480,
+      800,
+      960
+    ]
+  },
   "WhatsApp Image 2026-12-05 at 12.24.00 AM.jpeg": {
     "slug": "whatsapp-image-2026-12-05-at-12-24-00-am",
     "width": 1600,

@@ -138,4 +138,50 @@ export const works = [
       },
     ],
   },
+  {
+    id: 'armas-he-man',
+    title: 'Armas de He-Man',
+    categories: ['personalizados'],
+    summary: 'Hacha y espada pintadas con acabado metálico.',
+    description:
+      'Réplicas del hacha y la espada de He-Man, con textura de metal desgastado y detalles en dorado, turquesa y rojo pintados a mano.',
+    details: ['Acabado metálico envejecido', 'Pintado a mano'],
+    images: [
+      {
+        file: 'armas-he-man.png',
+        alt: 'Hacha de doble filo y espada impresas en 3D con acabado plateado y detalles dorados, turquesa y rojos',
+      },
+    ],
+  },
+  {
+    id: 'cortadores-galletas',
+    title: 'Cortadores de galletas',
+    categories: ['personalizados'],
+    summary: 'Cortadores con sello de personajes a medida.',
+    description:
+      'Set de cortadores de galletas con sello en relieve de personajes infantiles. Marcan el contorno y los detalles del dibujo en la masa o el fondant.',
+    details: ['Diseño a pedido', 'Cortador y sello en relieve'],
+    images: [
+      {
+        file: 'cortadores-galletas.png',
+        alt: 'Seis cortadores de galletas impresos en 3D en azul, café y negro con relieves de personajes infantiles',
+      },
+    ],
+  },
+  {
+    id: 'estatua-griega',
+    title: 'Estatua griega',
+    categories: ['personalizados', 'figuras'],
+    summary: 'Escultura clásica con acabado de mármol envejecido.',
+    description:
+      'Reproducción de una escultura griega clásica, con drapeado, serpiente y base rectangular. El acabado imita mármol blanco con pátina envejecida.',
+    details: ['Acabado tipo mármol', 'Pátina envejecida'],
+    images: [
+      {
+        file: 'estatua-griega.png',
+        alt: 'Estatua griega impresa en 3D con acabado de mármol blanco envejecido sostenida sobre una mano',
+        focus: '50% 45%',
+      },
+    ],
+  },
 ]
