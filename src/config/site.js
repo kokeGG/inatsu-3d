@@ -103,6 +103,7 @@ export const socialLinks = activeChannels.filter(
 export const navLinks = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'trabajos', label: 'Nuestros trabajos' },
+  { id: 'referencias', label: 'Referencias' },
   { id: 'nosotros', label: 'Sobre nosotros' },
   { id: 'contacto', label: 'Contacto' },
 ]

@@ -5,6 +5,7 @@ import { SakuraAnimation } from './components/SakuraAnimation/SakuraAnimation'
 import { Navbar } from './components/Navbar/Navbar'
 import { Hero, HeroBackdrop } from './components/Hero/Hero'
 import { Portfolio } from './components/Portfolio/Portfolio'
+import { References } from './components/References/References'
 import { About } from './components/About/About'
 import { CustomRequest } from './components/CustomRequest/CustomRequest'
 import { Contact } from './components/Contact/Contact'
@@ -39,6 +40,7 @@ export default function App() {
       <main style={{ position: 'relative', zIndex: 2 }}>
         <Hero />
         <Portfolio filter={filter} onFilterChange={setFilter} />
+        <References />
         <About />
         <CustomRequest onShowCustom={() => setFilter('personalizados')} />
         <Contact />

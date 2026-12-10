@@ -1,0 +1,78 @@
+/* Móvil: carrusel horizontal con scroll-snap. Escritorio: cuadrícula. */
+.list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 280px);
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0.5rem var(--gutter) 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.item {
+  scroll-snap-align: start;
+}
+
+.figure {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+}
+
+.phone {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 9 / 17;
+  border: 6px solid var(--c-white);
+  border-radius: calc(var(--radius-lg) + 6px);
+  box-shadow: var(--shadow-lift);
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.phone:hover {
+  transform: translateY(-4px);
+}
+
+.phone:focus-visible {
+  outline: 2px solid var(--c-cherry);
+  outline-offset: 4px;
+}
+
+.caption {
+  font-family: var(--f-display);
+  font-size: 1.0625rem;
+  text-align: center;
+  color: var(--c-ink);
+}
+
+@media (min-width: 1000px) {
+  .list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone,
+  .phone:hover {
+    transition: none;
+    transform: none;
+  }
+}
